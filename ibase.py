@@ -19,14 +19,12 @@ def add_new():
 
     ws.append([name, phone_no, balance])
     wb.save(FILE)
-
     print("Account created successfully!")
 
 
 def deposit():
     num = input("Enter your phone no.: ")
     money = float(input("Enter money to deposit: "))
-
     wb = load_workbook(FILE)
     ws = wb.active
 
@@ -36,14 +34,12 @@ def deposit():
             wb.save(FILE)
             print("Your money has been successfully deposited!")
             return
-
     print("Account not found!")
 
 
 def withdraw():
     num = input("Enter your phone no.: ")
     money = float(input("Enter money to withdraw: "))
-
     wb = load_workbook(FILE)
     ws = wb.active
 
@@ -56,13 +52,11 @@ def withdraw():
             else:
                 print("Insufficient balance!")
             return
-
     print("Account not found!")
 
 
 def view_balance():
     num = input("Enter your phone no.: ")
-
     wb = load_workbook(FILE)
     ws = wb.active
 
@@ -70,7 +64,6 @@ def view_balance():
         if row[1].value == num:
             print("Your balance is:", row[2].value)
             return
-
     print("Account not found!")
 
 
@@ -83,7 +76,11 @@ def menu():
         print("4. View balance")
         print("5. Exit")
 
-        ch = int(input("Enter your choice: "))
+        try:
+            ch = int(input("Enter your choice: "))
+        except ValueError:
+            print("Please enter a number from 1 to 5.")
+            continue
 
         if ch == 1:
             add_new()
@@ -100,4 +97,5 @@ def menu():
             print("Enter valid choice!")
 
 
-menu()
+if __name__ == "__main__":
+    menu()
